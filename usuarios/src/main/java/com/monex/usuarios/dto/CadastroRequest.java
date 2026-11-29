@@ -3,34 +3,33 @@ package com.monex.usuarios.dto;
 
 import jakarta.validation.constraints.*;
 
-
 public class CadastroRequest {
 
 
-    @Size (min = 3, max = 72)
-    @NotBlank (message =  "Digite um nome")
+    @NotBlank(message = "Digite um nome")
     @Pattern(regexp = "^\\p{L}+([ '-]\\p{L}+)*$", message = "Digite apenas o nome")
+    @Size(min = 3, max = 72, message = "Digite um nome entre 3 a 72 caracteres")
     private String name;
 
-    @Email (message = "Digite um email valido")
+    @Email(message = "Digite um email valido")
+    @Size (min = 3, max = 72, message = "Digite um email entre 3 a 72 caracteres")
     @NotBlank (message = "Digite um email")
-    @Size (min = 3, max = 72, message = "Deve ter entre 3 a 72 caracteres")
     private String email;
 
-    @NotNull (message = "Digite uma idade")
-    @Min(value = 18, message = "Idade minima 18 anos")
-    @Max(value = 100, message = "Idade maxima 100 anos")
-    private Integer age;
-
-    @NotBlank(message = "Digite uma senha")
-    @Size (min = 6, max = 72, message = "Deve ter entre 3 a 72 caracteres")
+    @NotBlank (message = "Digite uma senha")
+    @Size(min = 6, max = 72, message = "Digite uma senha entre 6 a 72 caracteres")
     private String password;
 
-    public CadastroRequest(String name, String email, Integer age, String password) {
+    @NotNull(message = "Digite uma idade")
+    @Min(value = 18, message = "Idade minima 18 anos")
+    @Max(value = 110, message = "Digite uma idade valida")
+    private Integer age;
+
+    public CadastroRequest(String name, String email, String password, Integer age) {
         this.name = name;
         this.email = email;
-        this.age = age;
         this.password = password;
+        this.age = age;
     }
 
     protected CadastroRequest (){}
@@ -50,6 +49,4 @@ public class CadastroRequest {
     public Integer getAge() {
         return age;
     }
-
-
 }

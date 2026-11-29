@@ -1,9 +1,10 @@
 package com.monex.usuarios.dto;
 
+
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.monex.usuarios.model.Usuario;
 
-@JsonPropertyOrder ({"id","name","email","age"})
+@JsonPropertyOrder({"id", "name", "email", "age"})
 public class UsuarioResponse {
 
     private Long id;
@@ -18,12 +19,11 @@ public class UsuarioResponse {
         this.age = usuario.getAge();
     }
 
+
+    protected UsuarioResponse(){}
+
     public Long getId() {
         return id;
-    }
-
-    public String getName() {
-        return name;
     }
 
     public String getEmail() {
@@ -32,6 +32,10 @@ public class UsuarioResponse {
 
     public Integer getAge() {
         return age;
+    }
+
+    public String getName() {
+        return name;
     }
 
 

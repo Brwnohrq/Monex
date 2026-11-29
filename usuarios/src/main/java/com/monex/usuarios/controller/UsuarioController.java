@@ -16,6 +16,8 @@ import java.util.Optional;
 
 @RequestMapping ("/usuarios")
 @RestController
+
+
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
@@ -26,15 +28,11 @@ public class UsuarioController {
 
     @PostMapping
     public ResponseEntity <?> cadastrar (@Valid @RequestBody CadastroRequest request){
-
-    Optional <Usuario> usuarioInicial = usuarioService.cadastrar(request);
-
-    if (usuarioInicial.isEmpty()){
-        return ResponseEntity.status(HttpStatus.CONFLICT).body("Email ja em uso");
+        Optional <Usuario> usuario = usuarioService.cadastrar(request);
+        if (usuario.isEmpty()){
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("email ja em uso");
+        }
+        Usuario usuarioFinal = usuario.get();
+        return ResponseEntity.status(HttpStatus.CREATED).body(new UsuarioResponse(usuarioFinal));
     }
-    Usuario usuarioFinal = usuarioInicial.get();
-
-    return ResponseEntity.status(HttpStatus.CREATED).body(new UsuarioResponse(usuarioFinal));
-    }
-
 }

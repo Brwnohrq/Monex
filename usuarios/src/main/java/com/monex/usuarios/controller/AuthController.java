@@ -1,5 +1,6 @@
 package com.monex.usuarios.controller;
 
+
 import com.monex.usuarios.dto.LoginRequest;
 import com.monex.usuarios.dto.UsuarioResponse;
 import com.monex.usuarios.model.Usuario;
@@ -26,12 +27,11 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity <?> autenticar (@Valid @RequestBody LoginRequest request){
-
         Optional <Usuario> usuario = usuarioService.autenticar(request.getEmail(),request.getPassword());
-           if (usuario.isEmpty()){
-               return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Usuario ou senha invalido");
+        if (usuario.isEmpty()){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Usuario ou senha invalido");
         }
-           Usuario usuarioFinal = usuario.get();
-           return ResponseEntity.ok(new UsuarioResponse(usuarioFinal));
+        Usuario usuarioFinal = usuario.get();
+        return ResponseEntity.ok(new UsuarioResponse(usuarioFinal));
     }
 }

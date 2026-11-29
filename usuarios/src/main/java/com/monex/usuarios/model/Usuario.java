@@ -1,29 +1,27 @@
 package com.monex.usuarios.model;
 
-
 import jakarta.persistence.*;
 
 @Entity
 @Table (name = "usuarios")
-
 public class Usuario {
 
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column (nullable = false, length = 72)
+    @Column (nullable = false, length =  72)
     private String name;
 
-
-    @Column (nullable = false, length = 72,unique = true)
+    @Column (nullable = false,unique = true, length = 72)
     private String email;
 
-    @Column (nullable = false,length = 72)
+    @Column (nullable = false, length = 72)
     private String password;
 
-    @Column (nullable = false)
+    @Column(nullable = false)
     private Integer age;
+
 
     public Usuario(String name, String email, String password, Integer age) {
         this.name = name;
@@ -33,10 +31,6 @@ public class Usuario {
     }
 
     protected Usuario (){}
-
-    public Long getId() {
-        return id;
-    }
 
     public String getName() {
         return name;
@@ -61,4 +55,9 @@ public class Usuario {
     public void setEmail(String email) {
         this.email = email;
     }
+
+    public Long getId() {
+        return id;
+    }
+
 }
