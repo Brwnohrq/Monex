@@ -5,7 +5,10 @@ import com.monex.usuarios.model.Usuario;
 import com.monex.usuarios.repository.UsuarioRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.ser.jdk.UUIDSerializer;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -51,4 +54,22 @@ public class UsuarioService {
 
     }
 
-}
+    public Optional <Usuario> buscarId (Long id){
+        Optional <Usuario> usuario = usuarioRepository.findById(id);
+        if (usuario.isEmpty()){
+            return Optional.empty();
+        }
+        Usuario usuarioFinal = usuario.get();
+        return Optional.of(usuarioFinal);
+        }
+
+        public List <Usuario> buscarName (String name) {
+        List <Usuario> usuarios = usuarioRepository.findByNameContainingIgnoreCase(name);
+        return usuarios;
+        }
+
+
+    }
+
+    
+
