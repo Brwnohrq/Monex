@@ -1,6 +1,7 @@
 package com.monex.usuarios.service;
 
 import com.monex.usuarios.dto.CadastroRequest;
+import com.monex.usuarios.dto.UsuarioResponse;
 import com.monex.usuarios.model.Usuario;
 import com.monex.usuarios.repository.UsuarioRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -68,6 +69,14 @@ public class UsuarioService {
         return usuarios;
         }
 
+        public boolean apagar (Long id){
+
+       if (!usuarioRepository.existsById(id)){
+           return false;
+       }
+       usuarioRepository.deleteById(id);
+        return true;
+        }
 
     }
 

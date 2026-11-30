@@ -61,6 +61,15 @@ public class UsuarioController {
         return ResponseEntity.ok(respostas);
     }
 
+    @DeleteMapping("/id/{id}")
+    public ResponseEntity <?> apagar (@PathVariable Long id){
+
+        if (!usuarioService.apagar(id)){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("ID nao encontrado");
+        }
+        return ResponseEntity.noContent().build();
+    }
+
 
 
 
