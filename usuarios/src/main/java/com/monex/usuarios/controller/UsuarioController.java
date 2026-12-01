@@ -1,5 +1,6 @@
 package com.monex.usuarios.controller;
 
+import com.monex.usuarios.dto.AtualizarRequest;
 import com.monex.usuarios.dto.CadastroRequest;
 import com.monex.usuarios.dto.UsuarioResponse;
 import com.monex.usuarios.model.Usuario;
@@ -69,6 +70,19 @@ public class UsuarioController {
         }
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/id/{id}")
+    public ResponseEntity <?> atualiar
+            (@PathVariable Long id, @Valid @RequestBody AtualizarRequest request){
+
+        Optional <Usuario> usuario = usuarioService.atualizar(id, request);
+        if (usuario.isEmpty()){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Erro de atualizacao");
+        }
+        Usuario usuarioFinal = usuario.get();
+        return ResponseEntity.ok(new UsuarioResponse(usuarioFinal));
+    }
+
 
 
 

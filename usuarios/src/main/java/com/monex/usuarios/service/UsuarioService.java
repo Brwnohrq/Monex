@@ -1,11 +1,13 @@
 package com.monex.usuarios.service;
 
+import com.monex.usuarios.dto.AtualizarRequest;
 import com.monex.usuarios.dto.CadastroRequest;
 import com.monex.usuarios.dto.UsuarioResponse;
 import com.monex.usuarios.model.Usuario;
 import com.monex.usuarios.repository.UsuarioRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PutMapping;
 import tools.jackson.databind.ser.jdk.UUIDSerializer;
 
 import java.util.ArrayList;
@@ -77,6 +79,21 @@ public class UsuarioService {
        usuarioRepository.deleteById(id);
         return true;
         }
+
+      public Optional <Usuario> atualizar (Long id, AtualizarRequest atualizarRequest){
+
+        Optional <Usuario> usuarioInicial = usuarioRepository.findById(id);
+        if (usuarioInicial.isEmpty()){
+            return Optional.empty();
+        }
+        Usuario usuarioAtualiar = usuarioInicial.get();
+
+        usuarioAtualiar.setEmail(atualizarRequest.getEmail());
+        usuarioAtualiar.setPassword(passwordEncoder.encode(atualizarRequest.getPassword()));
+
+        Usuario usuarioFinal = usuarioRepository.save(usuarioAtualiar);
+        return Optional.of(usuarioFinal);
+      }
 
     }
 
