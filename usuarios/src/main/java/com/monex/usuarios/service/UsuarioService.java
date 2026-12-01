@@ -86,6 +86,7 @@ public class UsuarioService {
         if (usuarioInicial.isEmpty()){
             return Optional.empty();
         }
+
         Usuario usuarioAtualiar = usuarioInicial.get();
 
         usuarioAtualiar.setEmail(atualizarRequest.getEmail());
@@ -95,7 +96,22 @@ public class UsuarioService {
         return Optional.of(usuarioFinal);
       }
 
+
+      public boolean emailDisponivel (Long id , String email){
+
+        Optional <Usuario> buscador = usuarioRepository.findByEmail(email);
+        if (buscador.isEmpty()){
+            return true;
+        }
+        Usuario achei = buscador.get();
+
+        if (achei.getId().equals(id)){
+        return true;
     }
+        return false;
+    }
+
+}
 
     
 

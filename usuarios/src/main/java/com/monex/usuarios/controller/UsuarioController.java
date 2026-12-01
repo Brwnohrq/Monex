@@ -75,6 +75,10 @@ public class UsuarioController {
     public ResponseEntity <?> atualiar
             (@PathVariable Long id, @Valid @RequestBody AtualizarRequest request){
 
+        if (!usuarioService.emailDisponivel(id, request.getEmail())){
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Email ja em uso");
+        }
+
         Optional <Usuario> usuario = usuarioService.atualizar(id, request);
         if (usuario.isEmpty()){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Erro de atualizacao");
@@ -82,10 +86,6 @@ public class UsuarioController {
         Usuario usuarioFinal = usuario.get();
         return ResponseEntity.ok(new UsuarioResponse(usuarioFinal));
     }
-
-
-
-
 
 
 }
