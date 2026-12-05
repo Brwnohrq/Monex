@@ -34,4 +34,6 @@ public class AuthController {
         Usuario usuarioFinal = usuario.get();
         return ResponseEntity.ok(new UsuarioResponse(usuarioFinal));
     }
+
+
 }
